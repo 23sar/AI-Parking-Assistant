@@ -1,0 +1,44 @@
+﻿python.exe : Traceback (most recent call last):
+At line:1 char:1
++ & "C:\Program Files\Python313\python.exe" -c "
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 11, in <module>
+    print(src[:800])
+    ~~~~~^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 466: character maps to <undefined>
+Total cells: 38
+=== Cell 0 [markdown] ===
+# Dynamic Pricing for Urban Parking Lots
+### Summer Analytics 2025 ù Consulting & Analytics Club ╫ Pathway
+
+The idea here is simple ù parking lots charge a flat rate all day, which doesn't make much sense. A lot that's nearly full at noon should cost more than an empty one at 8am. So I built a pricing engine that adjusts prices based on real conditions.
+
+I tried three different approaches, each a bit smarter than the last:
+
+| Model | Description |
+|-------|-------------|
+| **Model 1** | Baseline Linear ù price tracks occupancy rate |
+| **Model 2** | Demand-Based ù multi-feature demand function with normalization |
+| **Model 3** | Competitive ù adds geo-proximity and competitor awareness |
+
+Data is streamed via **Pathway** and visualized in real time with **Bokeh**.
+
+=== Cell 1 [markdown] ===
+---
+## Setup: Installing packages
+
+=== Cell 2 [code] ===
+# Install required packages (run once)
+!pip install pathway bokeh panel --quiet
+
+=== Cell 3 [markdown] ===
+---
+## Imports
+
+=== Cell 4 [code] ===
